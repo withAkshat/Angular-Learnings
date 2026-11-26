@@ -1,0 +1,94 @@
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h2>My Task Manager</h2>
+        <span class="dashboard-badge">Dashboard</span>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats">
+
+        <div class="stat-card">
+            <h1>{{ tasks().length }}</h1>
+            <p>Total</p>
+        </div>
+
+        <div class="stat-card">
+            <h1 class="green">{{ completedTasks() }}</h1>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <h1 class="orange">{{ pendingTasks() }}</h1>
+            <p>Pending</p>
+        </div>
+
+    </div>
+
+    <!-- Add Task -->
+    <div class="input-section">
+        <input
+            type="text"
+            placeholder="Enter a new task..."
+            (input)="newTask.set($any($event.target).value)"
+        >
+
+        <button
+            class="add-btn"
+            (click)="addTask()"
+            [disabled]="newTask().trim() === ''"
+        >
+            + Add
+        </button>
+    </div>
+
+    <!-- Filters -->
+    <!-- <div class="filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Pending</button>
+        <button class="filter-btn">Completed</button>
+    </div> -->
+
+    <!-- Task List -->
+    <div class="task-list">
+
+        @for (task of tasks(); track task.id) {
+
+            <div class="task-card">
+
+                <input
+                    type="checkbox"
+                    [checked]="task.completed"
+                    (change)="toggleTask(task.id)"
+                >
+
+                <span [class.completed]="task.completed">
+                    {{ task.task }}
+                </span>
+
+                <button
+                    class="delete-btn"
+                    (click)="toggleDelete(task.id)"
+                    title="Delete task"
+                >
+                    🗑
+                </button>
+
+            </div>
+
+        }
+
+        @if (tasks().length === 0) {
+            <p class="empty-message">No tasks available. Add a new task!</p>
+        }
+
+    </div>
+
+    <!-- Footer -->
+    <p class="footer">
+        Manage your tasks efficiently and stay productive.
+    </p>
+
+</div>

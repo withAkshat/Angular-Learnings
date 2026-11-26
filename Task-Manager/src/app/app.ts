@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { TaskManager } from './task-manager/task-manager';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [TaskManager],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
