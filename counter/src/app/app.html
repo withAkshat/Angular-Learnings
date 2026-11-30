@@ -1,0 +1,21 @@
+<div class="main">
+  <div class="container">
+    <div class="display">
+      <div class="count">
+        <h1>{{count()}}</h1>
+      </div>
+    </div>
+
+    <div class="controllers">
+      <div class="btns">
+        <div class="inc">
+          <button (click)="changeCount('inc')">Increase Count</button>
+        </div>
+        <div class="dec">
+          <button (click)="changeCount('dec')">Decrese Count</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,112 @@
+
+/* Main Background */
+.main {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Main Container */
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 30px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(15px);
+    text-align: center;
+}
+
+/* Counter Display */
+.display {
+    padding: 35px 20px;
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+/* Counter Number */
+.count h1 {
+    font-size: 75px;
+    font-weight: 700;
+    margin: 0;
+    color: #c4b5fd;
+    text-shadow: 0 0 25px rgba(167, 139, 250, 0.5);
+    transition: 0.3s ease;
+}
+
+/* Controllers */
+.controllers {
+    width: 100%;
+}
+
+.btns {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Common Button Styling */
+.btns button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Increase Button */
+.inc button {
+    background: linear-gradient(135deg, #7c3aed, #a855f7);
+    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+}
+
+.inc button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #6d28d9, #9333ea);
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.45);
+}
+
+/* Decrease Button */
+.dec button {
+    background: linear-gradient(135deg, #334155, #475569);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dec button:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #1e293b, #64748b);
+}
+
+/* Button Click Effect */
+.btns button:active {
+    transform: scale(0.97);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    .count h1 {
+        font-size: 60px;
+    }
+
+    .btns button {
+        font-size: 14px;
+    }
+}
